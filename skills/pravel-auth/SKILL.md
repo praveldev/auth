@@ -8,7 +8,7 @@ description: "JWT, guards, roles and password hashing for pravel (Rust), the cou
 ## Install
 
 ```toml
-pravel-auth = { git = "https://github.com/praveldev/auth" }
+pravel-auth = "0.1.0"
 serde = { version = "1", features = ["derive"] }
 ```
 

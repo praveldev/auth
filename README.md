@@ -1,4 +1,4 @@
-![Pravel Auth: JWT, password hashing, guards and roles](assets/banner.png)
+![Pravel Auth: JWT, password hashing, guards and roles](https://raw.githubusercontent.com/praveldev/auth/main/assets/banner.png)
 
 # Pravel Auth
 
@@ -6,12 +6,12 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-auth` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-auth` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-auth` is the counterpart of `@nestjs/jwt` and of the guards of `@nestjs/passport`, with roles and password hashing. Every Rust block on this page is a doctest.
 
 ```toml
-pravel-auth = { git = "https://github.com/praveldev/auth" }
+pravel-auth = "0.1.0"
 ```
 
 **An `APP_GUARD` protects gateways and connected microservices only with `inherit_app_config(true)`.** Without it, a message reaches its handler with no guard. It is `MicroserviceOptions::inherit_app_config` for a microservice and the option of the same name of the WebSocket adapter for a [gateway](https://github.com/praveldev/websockets).
