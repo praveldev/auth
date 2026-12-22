@@ -1,0 +1,78 @@
+[workspace]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/auth"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-websockets = { git = "https://github.com/praveldev/websockets", version = "=0.1.0" }
+# The sink and the stream of a WebSocket, which Axum already needs for its `ws` feature.
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde = "1"
+serde_json = "1"
+tokio = "1.55"
+tokio-tungstenite = "0.29"
+tracing = "0.1.45"
+trybuild = "1"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-auth"
+description = "Authentication for pravel: JWT, passwords, guards and roles, the counterpart of @nestjs/jwt and @nestjs/passport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["authentication", "jwt", "roles", "password", "nestjs"]
+categories = ["authentication", "web-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# PEM keys: RS*, PS*, ES* and EdDSA. On by default; without it only the HMAC algorithms are available.
+default = ["pem"]
+pem = ["jsonwebtoken/use_pem"]
+
+[dependencies]
+pravel.workspace = true
+# Argon2id with the defaults of the crate.
+argon2 = "0.6.0"
+# Only the RustCrypto provider, so that no second provider is installed by accident (AU-6).
+jsonwebtoken = { version = "12.0.0", default-features = false, features = ["rust_crypto"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "sync"] }
+tracing.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+pravel = { workspace = true, features = ["microservices"] }
+pravel-testing = { workspace = true, features = ["microservices"] }
+# The gateways of AU-13.
+pravel-websockets.workspace = true
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
+tokio-tungstenite.workspace = true
+tracing-subscriber.workspace = true
+trybuild.workspace = true
